@@ -257,7 +257,7 @@ export default function ExamPage() {
           })}
         </nav>
         <p className="mt-2 text-xs text-slate-500">
-          ตอบแล้ว {answeredCount} จาก {total} ข้อ · ข้อละ 1 คะแนน
+          ตอบแล้ว {answeredCount} จาก {total} ข้อ · ข้อละ {load.point_per_question ?? 1} คะแนน
         </p>
       </section>
 

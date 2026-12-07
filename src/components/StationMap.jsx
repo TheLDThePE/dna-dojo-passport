@@ -7,7 +7,8 @@ const X_RIGHT = 240
 const X_MID = 160
 const Y0 = 58
 const Y_STEP = 190 // เพิ่มจาก 160 เพราะมีป้ายคะแนนข้อสอบใต้ชื่อสถานี
-const EXAM_MAX = 5 // คะแนนเต็มข้อสอบต่อสถานี (5 ข้อ ข้อละ 1 คะแนน)
+const EXAM_MAX = 10 // ค่าสำรองเมื่อฐานข้อมูลไม่ส่ง exam_max มา (5 ข้อ ข้อละ 2 คะแนน)
+const examMaxOf = (s) => (s.exam_max > 0 ? s.exam_max : EXAM_MAX)
 
 function layout(n) {
   return Array.from({ length: n }, (_, i) => {
@@ -92,11 +93,11 @@ export default function StationMap({ stations, onSelect }) {
             )}
             {s.exam_score != null ? (
               <p className="mx-auto mt-1.5 w-fit rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-bold text-blue-800">
-                ข้อสอบ {s.exam_score}/{EXAM_MAX}
+                ข้อสอบ {s.exam_score}/{examMaxOf(s)}
               </p>
             ) : (
               <p className="mx-auto mt-1.5 w-fit rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-400">
-                ข้อสอบ —/{EXAM_MAX}
+                ข้อสอบ —/{examMaxOf(s)}
               </p>
             )}
           </li>
