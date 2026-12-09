@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ClipboardCheck, LogOut, RefreshCw, RotateCcw } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ClipboardCheck, ClipboardList, ExternalLink, LogOut, RefreshCw, RotateCcw } from 'lucide-react'
 import { loginPassport, lookupEmployee, registerPin, restartPassport } from '../api/passportApi'
 import { clearSession, loadSession, saveSession } from '../lib/session'
 import { errorText } from '../lib/errorText'
+import { SURVEY_URL } from '../lib/links'
 import Avatar from '../components/Avatar'
 import Modal from '../components/Modal'
 import PinPad from '../components/PinPad'
@@ -200,7 +201,8 @@ export default function PassportPage() {
     setRestartMsg('')
     setRestartPin('')
     const all = (data?.stations?.length ?? 0) > 0 && data.passed_count === data.stations.length
-    setRestartStep(all ? 'confirm' : 'blocked')
+    if (data?.reward_claimed) setRestartStep('claimed') // แลกรางวัลแล้ว Restart ไม่ได้
+    else setRestartStep(all ? 'confirm' : 'blocked')
   }
 
   function closeRestart() {
@@ -224,6 +226,9 @@ export default function PassportPage() {
     setRestartMsg(errorText(r))
     if (r.error === 'NOT_ALL_PASSED') {
       setRestartStep('blocked') // ข้อมูลบนหน้าจอเก่า (เช่น Admin ล้างผลไปแล้ว)
+      refresh()
+    } else if (r.error === 'REWARD_CLAIMED') {
+      setRestartStep('claimed') // เพิ่งแลกรางวัล (ข้อมูลบนหน้าจอเก่า)
       refresh()
     }
   }
@@ -377,6 +382,27 @@ export default function PassportPage() {
         </div>
       </section>
 
+      {done && (
+        <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200">
+          <h3 className="flex items-center gap-2 text-base font-bold">
+            <ClipboardList size={18} aria-hidden="true" />
+            แบบสำรวจความคิดเห็น
+          </h3>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+            คุณเล่นครบทุกสถานีแล้ว ขอเวลาสั้นๆ ช่วยตอบแบบสำรวจ เป็นแบบสอบถามที่ <b>ไม่ระบุตัวตน</b> ผู้ตอบไม่ต้องกังวล
+          </p>
+          <a
+            href={SURVEY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-ink py-3 text-base font-bold text-white transition active:scale-[0.99]"
+          >
+            ทำแบบสำรวจ
+            <ExternalLink size={16} aria-hidden="true" />
+          </a>
+        </section>
+      )}
+
       <div className="flex items-center justify-between px-1 pb-2">
         <button
           type="button"
@@ -401,6 +427,21 @@ export default function PassportPage() {
           <button
             type="button"
             onClick={() => setLockedStation(null)}
+            className="mt-5 w-full rounded-xl bg-ink py-3 text-base font-bold text-white"
+          >
+            ตกลง
+          </button>
+        </Modal>
+      )}
+
+      {restartStep === 'claimed' && (
+        <Modal title="Restart ไม่ได้" onClose={closeRestart}>
+          <p className="mt-2 text-sm text-slate-600">
+            คุณแลกรางวัลไปแล้ว จึงไม่สามารถ Restart เพื่อเล่นใหม่ได้
+          </p>
+          <button
+            type="button"
+            onClick={closeRestart}
             className="mt-5 w-full rounded-xl bg-ink py-3 text-base font-bold text-white"
           >
             ตกลง
@@ -436,6 +477,14 @@ export default function PassportPage() {
           <p className="mt-3 text-sm text-red-700">
             ชื่อของคุณจะหายจากหน้า Rank จนกว่าจะผ่านสถานีใหม่ และย้อนกลับไม่ได้
           </p>
+          {data?.reward_min_points != null && (data?.total_points ?? 0) >= data.reward_min_points && (
+            <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
+              คะแนนตอนนี้ของคุณแลกรางวัลได้แล้ว ถ้า Restart คะแนนจะเริ่มใหม่ ต้องการแลกรางวัลก่อนไหม?{' '}
+              <Link to="/award" onClick={closeRestart} className="font-bold text-blue-700 underline">
+                ไปหน้า Award
+              </Link>
+            </p>
+          )}
           <div className="mt-5 grid grid-cols-2 gap-3">
             <button
               type="button"

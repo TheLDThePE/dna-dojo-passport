@@ -38,7 +38,7 @@ const shortDate = (iso) =>
 // station.exam_score: null/ไม่มี = ยังไม่ได้ทำข้อสอบ (ป้ายสีเทา), ตัวเลข (รวม 0) = ทำแล้ว (ป้ายสีฟ้า)
 export default function StationMap({ stations, onSelect }) {
   const pts = layout(stations.length)
-  const H = (pts.length ? pts[pts.length - 1].y : 0) + 100
+  const H = (pts.length ? pts[pts.length - 1].y : 0) + 150 // เผื่อที่ใต้สถานีสุดท้าย (ชื่อ 2 บรรทัด + วันที่ + ป้ายข้อสอบ)
 
   return (
     <div className="relative w-full" style={{ aspectRatio: `${W} / ${H}` }}>

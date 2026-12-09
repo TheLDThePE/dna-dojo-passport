@@ -19,3 +19,7 @@ export const photoUrl = (empNo) =>
 // รูปข้อสอบ: bucket "exam" (แยกจากรูปพนักงาน) ชื่อไฟล์ตามที่ระบุในข้อสอบ เช่น Q_D1_1.png, A_D1_3_B.png
 export const examImageUrl = (file) =>
   `${url}/storage/v1/object/public/exam/${encodeURIComponent(file)}`
+
+// รูปหน้า Award: bucket "rewards" (แยกจากรูปพนักงานและรูปข้อสอบ) ไฟล์ที่ใช้: items.png (รูปรวมของ 4 ชิ้น), giftcard.png
+export const rewardImageUrl = (file) =>
+  `${url}/storage/v1/object/public/rewards/${encodeURIComponent(file)}`

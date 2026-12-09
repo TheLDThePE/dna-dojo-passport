@@ -41,6 +41,24 @@ export function errorText(r, who = 'passport') {
       return 'ตอบไม่ครบหรือรูปแบบไม่ถูกต้อง ตรวจคำตอบแล้วลองอีกครั้ง'
     case 'NOT_REGISTERED':
       return 'ยังไม่ได้ตั้ง PIN ให้ตั้ง PIN ที่หน้า Passport ก่อน'
+    case 'REWARD_CLAIMED':
+      return 'แลกรางวัลแล้ว ไม่สามารถ Restart ได้'
+    case 'ALREADY_CLAIMED':
+      return 'คุณแลกรางวัลไปแล้ว (แลกได้ 1 อย่างเท่านั้น)'
+    case 'OUT_OF_STOCK':
+      return 'ของรางวัลชิ้นนี้หมดแล้ว กรุณาเลือกอย่างอื่น'
+    case 'NOT_ELIGIBLE':
+      return r.reason === 'LOW_POINTS'
+        ? `คะแนนยังไม่ถึงเกณฑ์ (ต้องการ ${r.min_points} คะแนน ตอนนี้มี ${r.total_points})`
+        : 'ต้องผ่านครบทุกสถานีก่อนจึงจะแลกรางวัลได้'
+    case 'INVALID_STAFF_CODE':
+      return r.attempts_left != null
+        ? `รหัสเจ้าหน้าที่ไม่ถูกต้อง เหลืออีก ${r.attempts_left} ครั้ง`
+        : 'รหัสเจ้าหน้าที่ไม่ถูกต้อง'
+    case 'STAFF_CODE_NOT_SET':
+      return 'ยังไม่ได้ตั้งรหัสเจ้าหน้าที่ แจ้งผู้ดูแลระบบ'
+    case 'BAD_ITEM':
+      return 'ไม่พบรายการรางวัลนี้'
     case 'NOT_ALL_PASSED':
       return 'ต้องผ่านครบทุกสถานีก่อนจึงจะ Restart ได้'
     case 'BAD_CARD':
