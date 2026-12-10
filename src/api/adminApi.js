@@ -20,3 +20,9 @@ export const adminRemoveTrainer = (pw, empNo, station) =>
   rpc('admin_remove_trainer', { p_password: pw, p_emp_no: empNo, p_station: station })
 
 export const adminExportMatrix = (pw) => rpc('admin_export_matrix', { p_password: pw })
+
+// รางวัล (supabase/15_reward_stock.sql)
+export const adminListRewards = (pw) => rpc('admin_list_rewards', { p_password: pw })
+// delta บวก = เพิ่มจำนวน, ลบ = ลด (ลดต่ำกว่าที่แลกไปแล้วไม่ได้)
+export const adminAdjustRewardStock = (pw, code, delta) =>
+  rpc('admin_adjust_reward_stock', { p_password: pw, p_code: code, p_delta: delta })

@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CircleCheck, Gift, Lock, Trophy } from 'lucide-react'
+import { CircleCheck, Gift, Lock, Package, Trophy } from 'lucide-react'
 import { claimReward, getRewards } from '../api/rewardApi'
 import { errorText } from '../lib/errorText'
 import { loadSession } from '../lib/session'
 import { rewardImageUrl } from '../lib/supabase'
 import Modal from '../components/Modal'
 import PinPad from '../components/PinPad'
+import RewardStockDialog from '../components/RewardStockDialog'
 
 const PIN_LENGTH = 6
 const card = 'rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200'
@@ -61,6 +62,7 @@ export default function AwardPage() {
   const [staffCode, setStaffCode] = useState('')
   const [sending, setSending] = useState(false)
   const [claimError, setClaimError] = useState('')
+  const [showStock, setShowStock] = useState(false) // หน้าต่างดูสต็อก (เจ้าหน้าที่/Admin กรอกรหัสเจ้าหน้าที่)
 
   useEffect(() => {
     if (!authed) return undefined
@@ -161,6 +163,20 @@ export default function AwardPage() {
   const need = items.length ? Math.min(...items.map((i) => i.min_points)) : 0
   const giftNeed = giftItems.length ? Math.min(...giftItems.map((i) => i.min_points)) : 0
 
+  const stockButton = (
+    <button
+      type="button"
+      onClick={() => setShowStock(true)}
+      aria-label="ดูสต็อกของรางวัล (เจ้าหน้าที่)"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-slate-400 ring-1 ring-slate-200 transition active:bg-slate-100"
+    >
+      <Package size={18} aria-hidden="true" />
+    </button>
+  )
+  const stockDialog = showStock && (
+    <RewardStockDialog empNo={session.empNo} pin={session.pin} onClose={() => setShowStock(false)} />
+  )
+
   // ---------- แลกแล้ว ----------
   if (data.claim) {
     return (
@@ -178,6 +194,8 @@ export default function AwardPage() {
             คุณแลกรางวัลไปแล้ว <b>แลกได้ 1 อย่างเท่านั้น</b> และจะ <b>กด Restart ไม่ได้อีก</b> คะแนนและอันดับของคุณไม่เปลี่ยนแปลง
           </p>
         </section>
+        <div className="flex justify-end">{stockButton}</div>
+        {stockDialog}
       </div>
     )
   }
@@ -227,10 +245,11 @@ export default function AwardPage() {
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-50 text-gold ring-1 ring-amber-200">
             <Trophy size={26} aria-hidden="true" />
           </span>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h2 className="text-lg font-bold">LDNA DOJO REWARDS</h2>
             <p className="text-sm text-slate-500">เลือกแลกได้ 1 อย่างเท่านั้น แลกกับเจ้าหน้าที่</p>
           </div>
+          {stockButton}
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-3 text-center">
           <div className="rounded-xl bg-slate-50 py-3 ring-1 ring-slate-200">
@@ -340,6 +359,8 @@ export default function AwardPage() {
           </button>
         </Modal>
       )}
+
+      {stockDialog}
     </div>
   )
 }

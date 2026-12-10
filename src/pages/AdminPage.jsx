@@ -4,12 +4,14 @@ import { adminLogin } from '../api/adminApi'
 import { errorText } from '../lib/errorText'
 import DataTab from '../components/admin/DataTab'
 import EmployeesTab from '../components/admin/EmployeesTab'
+import RewardsTab from '../components/admin/RewardsTab'
 import TrainersTab from '../components/admin/TrainersTab'
 import { card, inputCls } from '../components/admin/ui'
 
 const TABS = [
   { id: 'employees', label: 'พนักงาน' },
   { id: 'trainers', label: 'เทรนเนอร์' },
+  { id: 'rewards', label: 'รางวัล' },
   { id: 'data', label: 'ข้อมูล' },
 ]
 const LOST = ['INVALID_CREDENTIALS', 'LOCKED', 'ADMIN_NOT_SET']
@@ -95,7 +97,7 @@ export default function AdminPage() {
             ออกจากระบบ
           </button>
         </div>
-        <div role="tablist" aria-label="เมนูผู้ดูแล" className="grid grid-cols-3 rounded-xl bg-slate-200 p-1">
+        <div role="tablist" aria-label="เมนูผู้ดูแล" className="grid grid-cols-4 rounded-xl bg-slate-200 p-1">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -114,6 +116,7 @@ export default function AdminPage() {
       <div className="px-4" role="tabpanel">
         {tab === 'employees' && <EmployeesTab pw={pw} fail={fail} />}
         {tab === 'trainers' && <TrainersTab pw={pw} fail={fail} />}
+        {tab === 'rewards' && <RewardsTab pw={pw} fail={fail} />}
         {tab === 'data' && <DataTab pw={pw} fail={fail} onPasswordChanged={setPw} />}
       </div>
     </div>

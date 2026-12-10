@@ -41,6 +41,10 @@ export function errorText(r, who = 'passport') {
       return 'ตอบไม่ครบหรือรูปแบบไม่ถูกต้อง ตรวจคำตอบแล้วลองอีกครั้ง'
     case 'NOT_REGISTERED':
       return 'ยังไม่ได้ตั้ง PIN ให้ตั้ง PIN ที่หน้า Passport ก่อน'
+    case 'BELOW_CLAIMED':
+      return `ลดต่ำกว่าจำนวนที่แลกไปแล้วไม่ได้ (แลกไปแล้ว ${r.claimed ?? 0})`
+    case 'BAD_AMOUNT':
+      return 'จำนวนไม่ถูกต้อง ใส่ตัวเลขจำนวนเต็มตั้งแต่ 1 ถึง 100000 (จำนวนรวมต่อรายการไม่เกิน 100000)'
     case 'REWARD_CLAIMED':
       return 'แลกรางวัลแล้ว ไม่สามารถ Restart ได้'
     case 'ALREADY_CLAIMED':

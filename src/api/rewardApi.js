@@ -12,3 +12,9 @@ export const getRewards = (empNo, pin) => rpc('reward_get', { p_emp_no: empNo, p
 // สำเร็จ: { ok, claim }   ไม่สำเร็จ: ALREADY_CLAIMED / NOT_ELIGIBLE / OUT_OF_STOCK / INVALID_STAFF_CODE / LOCKED / ...
 export const claimReward = (empNo, pin, itemCode, staffCode) =>
   rpc('reward_claim', { p_emp_no: empNo, p_pin: pin, p_item_code: itemCode, p_staff_code: staffCode })
+
+// ดูสต็อกของรางวัล (เจ้าหน้าที่/Admin): ต้องล็อกอิน Passport บนเครื่องนั้น + กรอกรหัสเจ้าหน้าที่
+// สำเร็จ: { ok, items: [{ code, name, kind, min_points, stock_total, claimed, remaining }] }
+// ไม่สำเร็จ: INVALID_STAFF_CODE (+attempts_left) / LOCKED / STAFF_CODE_NOT_SET / INVALID_CREDENTIALS ...
+export const getRewardStock = (empNo, pin, staffCode) =>
+  rpc('reward_stock_view', { p_emp_no: empNo, p_pin: pin, p_staff_code: staffCode })
