@@ -1,32 +1,24 @@
-import { useState } from 'react'
-import { getRewardStock } from '../api/rewardApi'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { errorText } from '../lib/errorText'
 import Modal from './Modal'
-import PinPad from './PinPad'
 
-const PIN_LENGTH = 6
-
-// หน้าต่างดูสต็อกของรางวัลสำหรับเจ้าหน้าที่/Admin: กรอกรหัสเจ้าหน้าที่ 6 หลัก (ตัวเดียวกับที่ใช้แลกรางวัล) ทุกครั้งที่เปิดดู
-export default function RewardStockDialog({ empNo, pin, onClose }) {
-  const [code, setCode] = useState('')
-  const [busy, setBusy] = useState(false)
+// หน้าต่างดูสต็อกของรางวัล (หน้า Redeem ของเจ้าหน้าที่)
+export default function RewardStockDialog({ load, onClose }) {
   const [error, setError] = useState('')
   const [items, setItems] = useState(null)
 
-  async function submit(next) {
-    setBusy(true)
-    setError('')
-    const r = await getRewardStock(empNo, pin, next)
-    setBusy(false)
-    setCode('')
-    if (r.ok) setItems(r.items)
-    else setError(errorText(r))
-  }
-
-  function handle(next) {
-    setCode(next)
-    if (next.length === PIN_LENGTH && !busy) submit(next)
-  }
+  const fetchStock = useEffectEvent(load)
+  useEffect(() => {
+    let ignore = false
+    fetchStock().then((r) => {
+      if (ignore) return
+      if (r.ok) setItems(r.items)
+      else setError(errorText(r, 'redeem'))
+    })
+    return () => {
+      ignore = true
+    }
+  }, [])
 
   if (items) {
     const groups = [
@@ -78,21 +70,12 @@ export default function RewardStockDialog({ empNo, pin, onClose }) {
   }
 
   return (
-    <Modal title="ดูสต็อกของรางวัล" onClose={onClose} busy={busy}>
-      <p className="mt-1 text-sm text-slate-500">สำหรับเจ้าหน้าที่/ผู้ดูแล กรอกรหัสเจ้าหน้าที่ 6 หลัก</p>
-      <div className="mt-5">
-        <PinPad value={code} onChange={handle} length={PIN_LENGTH} disabled={busy} />
-      </div>
-      <p role="alert" className="mt-4 min-h-5 text-center text-sm text-red-600">
-        {busy ? 'กำลังตรวจสอบ…' : error}
+    <Modal title="สต็อกของรางวัล" onClose={onClose}>
+      <p role="status" className={`mt-4 text-center text-sm ${error ? 'text-red-600' : 'text-slate-500'}`}>
+        {error || 'กำลังโหลด…'}
       </p>
-      <button
-        type="button"
-        onClick={onClose}
-        disabled={busy}
-        className="mt-2 w-full rounded-xl bg-slate-100 py-3 text-base font-bold text-slate-700 disabled:opacity-50"
-      >
-        ยกเลิก
+      <button type="button" onClick={onClose} className="mt-5 w-full rounded-xl bg-slate-100 py-3 text-base font-bold text-slate-700">
+        ปิด
       </button>
     </Modal>
   )

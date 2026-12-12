@@ -10,6 +10,7 @@ import AwardPage from './pages/AwardPage'
 import ExamPage from './pages/ExamPage'
 import TrainerPage from './pages/TrainerPage'
 import AdminPage from './pages/AdminPage'
+import RedeemPage from './pages/RedeemPage'
 import LdnaLogo from './components/LdnaLogo'
 import LdnaMarquee from './components/LdnaMarquee'
 import ValuesSheet from './components/ValuesSheet'
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="/player" element={<PlayerPage />} />
           <Route path="/award" element={<AwardPage />} />
           <Route path="/trainer" element={<TrainerPage />} />
+          <Route path="/redeem" element={<RedeemPage />} />
           <Route path="/admin" element={<AdminPage />} />
           {/* ลิงก์เก่า (/profile) พาไปหน้า Admin */}
           <Route path="/profile" element={<Navigate to="/admin" replace />} />

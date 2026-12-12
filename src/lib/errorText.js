@@ -4,6 +4,11 @@ export function errorText(r, who = 'passport') {
   const trainer = who === 'trainer'
   switch (r?.error) {
     case 'INVALID_CREDENTIALS':
+      if (who === 'redeem') {
+        return r.attempts_left != null
+          ? `รหัสผ่านไม่ถูกต้อง เหลืออีก ${r.attempts_left} ครั้ง`
+          : 'รหัสเจ้าหน้าที่หรือรหัสผ่านไม่ถูกต้อง'
+      }
       if (who === 'admin') {
         return r.attempts_left != null
           ? `รหัสผ่าน Admin ไม่ถูกต้อง เหลืออีก ${r.attempts_left} ครั้ง`
@@ -48,7 +53,9 @@ export function errorText(r, who = 'passport') {
     case 'REWARD_CLAIMED':
       return 'แลกรางวัลแล้ว ไม่สามารถ Restart ได้'
     case 'ALREADY_CLAIMED':
-      return 'คุณแลกรางวัลไปแล้ว (แลกได้ 1 อย่างเท่านั้น)'
+      return who === 'redeem'
+        ? 'พนักงานคนนี้แลกรางวัลไปแล้ว (แลกได้ 1 อย่างเท่านั้น)'
+        : 'คุณแลกรางวัลไปแล้ว (แลกได้ 1 อย่างเท่านั้น)'
     case 'OUT_OF_STOCK':
       return 'ของรางวัลชิ้นนี้หมดแล้ว กรุณาเลือกอย่างอื่น'
     case 'NOT_ELIGIBLE':

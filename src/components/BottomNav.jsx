@@ -5,6 +5,7 @@ import {
   BookOpen,
   ChartNoAxesColumn,
   Gamepad2,
+  Gift,
   House,
   Menu,
   ShieldCheck,
@@ -23,6 +24,7 @@ const ITEMS = [
 // เมนูย่อยใต้ปุ่ม ☰ (สำหรับผู้ดูแล)
 const MORE_ITEMS = [
   { to: '/trainer', label: 'Trainer', Icon: BookOpen },
+  { to: '/redeem', label: 'Redeem', Icon: Gift },
   { to: '/admin', label: 'Admin', Icon: ShieldCheck },
 ]
 

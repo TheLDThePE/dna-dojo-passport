@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { adminAdjustRewardStock, adminListRewards } from '../../api/adminApi'
 import { errorText } from '../../lib/errorText'
+import RewardStaffSection from './RewardStaffSection'
 import { btnGhost, btnPrimary, card, inputCls, Notice } from './ui'
 
 const GROUPS = [
@@ -102,6 +103,8 @@ export default function RewardsTab({ pw, fail }) {
           เพิ่ม = ได้งบ/ของมาเพิ่ม · ลด = แก้กรณีใส่ผิด (ลดต่ำกว่าจำนวนที่แลกไปแล้วไม่ได้) การเปลี่ยนมีผลทันทีที่หน้า Award ของพนักงาน
         </p>
       )}
+
+      <RewardStaffSection pw={pw} fail={fail} />
     </div>
   )
 }
