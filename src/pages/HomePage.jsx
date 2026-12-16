@@ -13,93 +13,50 @@ const THEMES = {
 
 const STATIONS = [
   {
-    id: 'st1', no: '01', theme: 'sky', icon: Tv,
-    title: 'Backlight Product Training',
-    modalTitle: 'Backlight Product Training and Awareness Activity',
-    subtitle: 'กิจกรรมส่งเสริมความรู้และสร้างความเข้าใจ Backlight product',
-    badge: { text: '4/4 Passed', tone: 'passed' },
+    id: 'st5', no: '01', theme: 'emerald', icon: ShieldCheck,
+    title: 'Safety Mind & 5S Station',
+    modalTitle: 'Safety Mind & 5S Station',
+    subtitle: 'กิจกรรมส่งเสริมความรู้และสร้างความเข้าใจเกี่ยวกับ Safety',
+    badge: { text: 'Locked', tone: 'locked' },
     activity: [
       {
         lang: 'th',
-        title: 'กิจกรรมส่งเสริมความรู้และสร้างความเข้าใจ Backlight product',
+        title: 'กิจกรรมส่งเสริมความรู้และสร้างความเข้าใจเกี่ยวกับ Safety',
         intro: 'โดยผ่านฐานการเรียนรู้ดังต่อไปนี้',
         stations: [
           {
             name: 'ฐานที่ 1',
-            text: 'บรรยายเกี่ยวกับการประกอบและโครงสร้างของ Back light',
+            text: 'เพื่อให้ผู้เข้ารับการอบรมมีความรู้และทักษะในการประเมินและเลือกใช้อุปกรณ์คุ้มครองความปลอดภัยส่วนบุคคล (PPE) ให้สอดคล้องกับสภาพแวดล้อมและลักษณะงานจริง เพื่อลดความเสี่ยงและป้องกันอุบัติเหตุจากการทำงาน',
           },
           {
             name: 'ฐานที่ 2',
-            text: 'เรียนรู้และเข้าใจว่าผลิตภัณฑ์ของเรานำไปใช้ในส่วนประกอบใด และจำลองเหตุการณ์เมื่อเกิดปัญหาที่ผลิตภัณฑ์ของเราจะส่งผลกระทบอย่างไร โดยเรียนรู้ผ่านการจำลองการขับขี่รถยนต์เสมือนจริง',
+            text: 'เพื่อให้ผู้เข้ารับการอบรมสามารถจำแนกและเลือกใช้อุปกรณ์ไฟฟ้าให้เหมาะสมกับขนาดและประเภทของแหล่งจ่ายไฟ เพื่อความปลอดภัยต่อชีวิตและป้องกันความชำรุดเสียหายของเครื่องมือเครื่องจักร',
           },
         ],
       },
       {
         lang: 'en',
-        title: 'Backlight Product Training and Awareness Activity',
+        title: 'Safety Training Activity',
         intro: 'Facilitated via the following learning stations:',
         stations: [
           {
             name: 'Station 1',
-            text: 'Lecture on Backlight Assembly and Structure',
+            text: 'To equip trainees with the knowledge and skills to evaluate and select appropriate Personal Protective Equipment (PPE) suited to their actual work environment and tasks, reducing risks and preventing workplace accidents.',
           },
           {
             name: 'Station 2',
-            text: 'Understanding the specific components where our products are applied, and simulating the potential impacts of product failures through a virtual driving simulator.',
+            text: 'To enable trainees to classify and select electrical equipment appropriate for the rating and type of power supply, ensuring personal safety and preventing damage to tools and machinery.',
           },
         ],
       },
     ],
     link: {
       label: 'See VDO',
-      url: 'https://www.loom.com/share/2ab8ccecc9594b8389b70af531198b73',
+      url: 'https://www.loom.com/share/20ae2330f926492c9bcea70e56390bb1',
     },
   },
   {
-    id: 'st2', no: '02', theme: 'amber', icon: Zap,
-    title: 'ESD Awareness Station',
-    modalTitle: 'ESD Awareness Station',
-    subtitle: 'Grounding wrist band, ionization, puck calibration',
-    badge: { text: '2/3 Done', tone: 'progress' },
-    activity: [
-      {
-        lang: 'th',
-        title: 'กิจกรรมส่งเสริมความรู้และสร้างความตระหนักเกี่ยวกับไฟฟ้าสถิต',
-        intro: 'ให้กับพนักงานผ่านการเล่นเกมส์และทดลอง โดยแบ่งออกเป็น 2 ฐาน คือ',
-        stations: [
-          {
-            name: 'ฐานที่ 1 ESD Game board',
-            text: 'เรียนรู้ผ่านเกมส์จับคู่ระหว่างอุปกรณ์ป้องกันไฟฟ้าสถิต คุณสมบัติ และผลกระทบจากการไม่ใช้งาน',
-          },
-          {
-            name: 'ฐานที่ 2 ESD Magic station',
-            text: 'เรียนรู้จากการทดลอง เป็นกิจกรรมสาธิตการเกิดไฟฟ้าสถิตและการทำงานของ Ionizer โดยใช้แผ่นพลาสติกและเม็ดโฟม เพื่อให้พนักงานมองเห็นผลของไฟฟ้าสถิตได้อย่างชัดเจน',
-          },
-        ],
-      },
-      {
-        lang: 'en',
-        title: 'ESD Knowledge and Awareness Activity',
-        intro: 'Engaging employees through interactive games and demonstrations across 2 stations.',
-        stations: [
-          {
-            name: 'Station 1: ESD Game board',
-            text: 'Learn about ESD protection equipment through a matching game. Match each piece of equipment with its function and the possible problem if it is not used.',
-          },
-          {
-            name: 'Station 2: ESD Magic station',
-            text: 'Demonstrates static electricity and how an Ionizer works using plastic sheets and foam beads. Compare the results with the Ionizer ON and OFF to understand the effects of static electricity.',
-          },
-        ],
-      },
-    ],
-    link: {
-      label: 'See VDO',
-      url: 'https://www.loom.com/share/398da1184240484f8cc464cde10db6a2',
-    },
-  },
-  {
-    id: 'st3', no: '03', theme: 'violet', icon: GitCompare,
+    id: 'st3', no: '02', theme: 'violet', icon: GitCompare,
     title: 'Comparative Instruction (WI & QI)',
     modalTitle: 'Clear Comparative Instruction (WI & QI)',
     subtitle: 'Work Instructions vs Quality Inspection limit samples',
@@ -156,6 +113,49 @@ const STATIONS = [
     },
   },
   {
+    id: 'st1', no: '03', theme: 'sky', icon: Tv,
+    title: 'Backlight Product Training',
+    modalTitle: 'Backlight Product Training and Awareness Activity',
+    subtitle: 'กิจกรรมส่งเสริมความรู้และสร้างความเข้าใจ Backlight product',
+    badge: { text: '4/4 Passed', tone: 'passed' },
+    activity: [
+      {
+        lang: 'th',
+        title: 'กิจกรรมส่งเสริมความรู้และสร้างความเข้าใจ Backlight product',
+        intro: 'โดยผ่านฐานการเรียนรู้ดังต่อไปนี้',
+        stations: [
+          {
+            name: 'ฐานที่ 1',
+            text: 'บรรยายเกี่ยวกับการประกอบและโครงสร้างของ Back light',
+          },
+          {
+            name: 'ฐานที่ 2',
+            text: 'เรียนรู้และเข้าใจว่าผลิตภัณฑ์ของเรานำไปใช้ในส่วนประกอบใด และจำลองเหตุการณ์เมื่อเกิดปัญหาที่ผลิตภัณฑ์ของเราจะส่งผลกระทบอย่างไร โดยเรียนรู้ผ่านการจำลองการขับขี่รถยนต์เสมือนจริง',
+          },
+        ],
+      },
+      {
+        lang: 'en',
+        title: 'Backlight Product Training and Awareness Activity',
+        intro: 'Facilitated via the following learning stations:',
+        stations: [
+          {
+            name: 'Station 1',
+            text: 'Lecture on Backlight Assembly and Structure',
+          },
+          {
+            name: 'Station 2',
+            text: 'Understanding the specific components where our products are applied, and simulating the potential impacts of product failures through a virtual driving simulator.',
+          },
+        ],
+      },
+    ],
+    link: {
+      label: 'See VDO',
+      url: 'https://www.loom.com/share/2ab8ccecc9594b8389b70af531198b73',
+    },
+  },
+  {
     id: 'st4', no: '04', theme: 'rose', icon: LineChart,
     title: 'COPQ & Quality Awareness',
     modalTitle: 'COPQ & Quality Awareness Station',
@@ -205,46 +205,46 @@ const STATIONS = [
     },
   },
   {
-    id: 'st5', no: '05', theme: 'emerald', icon: ShieldCheck,
-    title: 'Safety Mind & 5S Station',
-    modalTitle: 'Safety Mind & 5S Station',
-    subtitle: 'กิจกรรมส่งเสริมความรู้และสร้างความเข้าใจเกี่ยวกับ Safety',
-    badge: { text: 'Locked', tone: 'locked' },
+    id: 'st2', no: '05', theme: 'amber', icon: Zap,
+    title: 'ESD Awareness Station',
+    modalTitle: 'ESD Awareness Station',
+    subtitle: 'Grounding wrist band, ionization, puck calibration',
+    badge: { text: '2/3 Done', tone: 'progress' },
     activity: [
       {
         lang: 'th',
-        title: 'กิจกรรมส่งเสริมความรู้และสร้างความเข้าใจเกี่ยวกับ Safety',
-        intro: 'โดยผ่านฐานการเรียนรู้ดังต่อไปนี้',
+        title: 'กิจกรรมส่งเสริมความรู้และสร้างความตระหนักเกี่ยวกับไฟฟ้าสถิต',
+        intro: 'ให้กับพนักงานผ่านการเล่นเกมส์และทดลอง โดยแบ่งออกเป็น 2 ฐาน คือ',
         stations: [
           {
-            name: 'ฐานที่ 1',
-            text: 'เพื่อให้ผู้เข้ารับการอบรมมีความรู้และทักษะในการประเมินและเลือกใช้อุปกรณ์คุ้มครองความปลอดภัยส่วนบุคคล (PPE) ให้สอดคล้องกับสภาพแวดล้อมและลักษณะงานจริง เพื่อลดความเสี่ยงและป้องกันอุบัติเหตุจากการทำงาน',
+            name: 'ฐานที่ 1 ESD Game board',
+            text: 'เรียนรู้ผ่านเกมส์จับคู่ระหว่างอุปกรณ์ป้องกันไฟฟ้าสถิต คุณสมบัติ และผลกระทบจากการไม่ใช้งาน',
           },
           {
-            name: 'ฐานที่ 2',
-            text: 'เพื่อให้ผู้เข้ารับการอบรมสามารถจำแนกและเลือกใช้อุปกรณ์ไฟฟ้าให้เหมาะสมกับขนาดและประเภทของแหล่งจ่ายไฟ เพื่อความปลอดภัยต่อชีวิตและป้องกันความชำรุดเสียหายของเครื่องมือเครื่องจักร',
+            name: 'ฐานที่ 2 ESD Magic station',
+            text: 'เรียนรู้จากการทดลอง เป็นกิจกรรมสาธิตการเกิดไฟฟ้าสถิตและการทำงานของ Ionizer โดยใช้แผ่นพลาสติกและเม็ดโฟม เพื่อให้พนักงานมองเห็นผลของไฟฟ้าสถิตได้อย่างชัดเจน',
           },
         ],
       },
       {
         lang: 'en',
-        title: 'Safety Training Activity',
-        intro: 'Facilitated via the following learning stations:',
+        title: 'ESD Knowledge and Awareness Activity',
+        intro: 'Engaging employees through interactive games and demonstrations across 2 stations.',
         stations: [
           {
-            name: 'Station 1',
-            text: 'To equip trainees with the knowledge and skills to evaluate and select appropriate Personal Protective Equipment (PPE) suited to their actual work environment and tasks, reducing risks and preventing workplace accidents.',
+            name: 'Station 1: ESD Game board',
+            text: 'Learn about ESD protection equipment through a matching game. Match each piece of equipment with its function and the possible problem if it is not used.',
           },
           {
-            name: 'Station 2',
-            text: 'To enable trainees to classify and select electrical equipment appropriate for the rating and type of power supply, ensuring personal safety and preventing damage to tools and machinery.',
+            name: 'Station 2: ESD Magic station',
+            text: 'Demonstrates static electricity and how an Ionizer works using plastic sheets and foam beads. Compare the results with the Ionizer ON and OFF to understand the effects of static electricity.',
           },
         ],
       },
     ],
     link: {
       label: 'See VDO',
-      url: 'https://www.loom.com/share/20ae2330f926492c9bcea70e56390bb1',
+      url: 'https://www.loom.com/share/398da1184240484f8cc464cde10db6a2',
     },
   },
 ]
